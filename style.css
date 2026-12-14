@@ -1,0 +1,56 @@
+:root{--orange:#FF8A00;--blau:#29ABE2;--gold:#FFC828;--nacht:#14285a;--text:#1d2433;--hell:#f6f9fc}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.6}
+a{color:var(--blau)}
+img{max-width:100%;height:auto;display:block}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 5vw;position:sticky;top:0;background:#fff;box-shadow:0 1px 0 #e6ebf2;z-index:2;flex-wrap:wrap}
+header img{height:42px;width:auto}
+nav a{margin-left:20px;text-decoration:none;color:var(--text);font-weight:600}
+nav a:hover{color:var(--orange)}
+.hero{position:relative;min-height:70vh;display:flex;align-items:flex-end;background:var(--nacht) center/cover no-repeat;color:#fff}
+.hero.klein{min-height:48vh}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,40,90,.1) 30%,rgba(20,40,90,.85))}
+.hero div{position:relative;padding:8vh 5vw;max-width:760px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;margin:0 0 14px}
+section h1{color:var(--nacht)}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 16px}
+h3{margin:18px 0 6px}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;margin:6px 8px 0 0}
+.btn.blau{background:var(--blau)}
+section{padding:70px 5vw}
+section.hell{background:var(--hell)}
+.wrap{max-width:1050px;margin:0 auto}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.split img,.breit,.figur img{border-radius:18px;box-shadow:0 4px 18px rgba(20,40,90,.12)}
+.breit{margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.karte{background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(20,40,90,.08)}
+.karte h2,.karte h3{margin:0 0 6px;color:var(--orange);font-size:1.25rem}
+.karte p{margin:0 0 8px}
+.figur{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;margin:0 0 40px}
+.figur h2{color:var(--orange)}
+.stern{color:var(--gold)}
+footer{background:var(--nacht);color:#cfd8ea;padding:40px 5vw;font-size:.95rem}
+footer a{color:#fff}
+@media(max-width:760px){.split,.figur{grid-template-columns:1fr}nav a{margin-left:12px;font-size:.9rem}}
+
+/* INFRA-018: Hero mit Betsey, Clip- und PDF-Bereiche */
+.hero2{position:relative;background:var(--nacht);color:#fff}
+.hero2 img{width:100%;height:auto;max-height:82vh;object-fit:cover;object-position:60% 45%}
+.hero2-text{padding:24px 5vw 34px}
+.hero2-text h1{color:#fff}
+.hero2-text p{margin:0 0 6px;max-width:620px}
+@media(min-width:900px){.hero2-text{position:absolute;left:0;bottom:0;max-width:600px;padding:56px 5vw 44px;background:linear-gradient(90deg,rgba(20,40,90,.92) 0%,rgba(20,40,90,.75) 70%,rgba(20,40,90,0) 100%);border-top-right-radius:28px}}
+.clip{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(20,40,90,.18);background:#000;aspect-ratio:16/9;margin:8px 0 22px}
+.clip video,.clip iframe,.clip img{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.platzhalter-hinweis{position:absolute;inset:auto 12px 12px 12px;background:rgba(255,200,40,.95);color:var(--nacht);font-weight:700;padding:10px 14px;border-radius:12px;font-size:.95rem}
+.platzhalter-hinweis.mitte{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;max-width:80%}
+.btn.aus{background:#b8c2d3;cursor:not-allowed;pointer-events:none}
+.vorschau-bild{border-radius:18px;background:repeating-linear-gradient(45deg,#fff,#fff 12px,#f1f4f9 12px,#f1f4f9 24px);border:2px dashed #b8c2d3;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#5a6680;font-weight:600}
+.preis{font-size:1.3rem;font-weight:700;color:var(--orange)}
+.eltern{font-size:.9rem;color:#5a6680}
+@media(max-width:760px){.platzhalter-hinweis{font-size:.78rem;padding:6px 10px;inset:auto 8px 8px 8px}.vorschau-bild{aspect-ratio:auto;min-height:180px}}
+
+.clip-start{all:unset;cursor:pointer;display:block;position:relative;width:100%;height:100%}
+.clip-start:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--orange);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(0,0,0,.35);padding-left:6px}
